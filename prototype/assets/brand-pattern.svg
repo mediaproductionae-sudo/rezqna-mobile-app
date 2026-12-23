@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+<path fill="#00bda5" d="M0 0h120v160H0z"/><path fill="#372031" d="M120 0h120v160H120z"/><path fill="#ffa400" d="M240 0h120v160H240z"/><path fill="#b73049" d="M360 0h120v160H360z"/>
+<path d="M24 160V82a36 36 0 0 1 72 0v78" fill="#46a85c"/><path d="M42 160V96a18 18 0 0 1 36 0v64" fill="#ffd336"/>
+<path d="M180 160V74m0 48-34-34m34 13 34-34" stroke="#00bda5" stroke-width="5"/>
+<g fill="#ff4d6b"><ellipse cx="180" cy="38" rx="14" ry="27"/><ellipse cx="180" cy="38" rx="14" ry="27" transform="rotate(60 180 38)"/><ellipse cx="180" cy="38" rx="14" ry="27" transform="rotate(120 180 38)"/></g><circle cx="180" cy="38" r="9" fill="#ffd336"/>
+<path d="M260 34h80m-80 30h80m-80 30h80m-80 30h80" stroke="#372031" stroke-width="10"/><path d="M274 0v160m52-160v160" stroke="#ff4d6b" stroke-width="5"/>
+<g fill="#ff4d6b"><path d="M382 40a14 14 0 0 1 28 0zm40 0a14 14 0 0 1 28 0zM382 78a14 14 0 0 1 28 0zm40 0a14 14 0 0 1 28 0zM382 116a14 14 0 0 1 28 0zm40 0a14 14 0 0 1 28 0z"/></g>
+</svg>
