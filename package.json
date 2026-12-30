@@ -1,0 +1,29 @@
+{
+  "name": "rezqna-mobile-app",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "typecheck": "tsc --noEmit",
+    "export:ios": "expo export --platform ios",
+    "export:android": "expo export --platform android",
+    "test": "node --test native/tests/model.test.mjs"
+  },
+  "dependencies": {
+    "@expo-google-fonts/cairo": "0.4.2",
+    "expo": "~55.0.32",
+    "expo-font": "~55.0.8",
+    "expo-status-bar": "~55.0.6",
+    "react": "19.2.0",
+    "react-native": "0.83.10",
+    "react-native-safe-area-context": "~5.6.2",
+    "react-native-svg": "15.15.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "typescript": "~5.9.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "رزقنا | REZQNA",
+    "slug": "rezqna-mobile-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./prototype/assets/app-icon.png",
+    "ios": {"bundleIdentifier": "ae.rezqna.mobile", "supportsTablet": true},
+    "android": {"package": "ae.rezqna.mobile", "adaptiveIcon": {"foregroundImage": "./prototype/assets/app-icon.png", "backgroundColor": "#FAF7F2"}}
+  }
+}
