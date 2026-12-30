@@ -2,11 +2,24 @@
   "expo": {
     "name": "رزقنا | REZQNA",
     "slug": "rezqna-mobile-app",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./prototype/assets/app-icon.png",
-    "ios": {"bundleIdentifier": "ae.rezqna.mobile", "supportsTablet": true},
-    "android": {"package": "ae.rezqna.mobile", "adaptiveIcon": {"foregroundImage": "./prototype/assets/app-icon.png", "backgroundColor": "#FAF7F2"}}
+    "ios": {
+      "bundleIdentifier": "ae.rezqna.mobile",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "ae.rezqna.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./prototype/assets/app-icon.png",
+        "backgroundColor": "#FAF7F2"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-status-bar"
+    ]
   }
 }

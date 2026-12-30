@@ -1,5 +1,5 @@
 export type Lang = 'ar' | 'en';
-export type Page = 'home'|'categories'|'stores'|'store'|'product'|'favorites'|'cart'|'account'|'accountType'|'register'|'login'|'verify'|'address'|'delivery'|'checkout'|'success'|'orders'|'track'|'apply'|'pending'|'seller'|'settings'|'support'|'terms'|'privacy'|'notifications'|'profile';
+export type Page = 'home'|'categories'|'stores'|'store'|'product'|'favorites'|'cart'|'account'|'accountType'|'register'|'login'|'verify'|'address'|'delivery'|'checkout'|'success'|'orders'|'track'|'apply'|'pending'|'seller'|'settings'|'support'|'terms'|'privacy'|'notifications'|'profile'|'welcome'|'reset'|'review'|'return'|'docs'|'products'|'edit'|'inventory'|'sellerorders'|'sellerorder'|'finance'|'payouts';
 export type Product = {id:number; ar:string; en:string; price:number; photo:number; cat:string; store:number; stock:number};
 export const colors={ink:'#372031',berry:'#B73049',teal:'#00BDA5',green:'#00786B',gold:'#FFD336',muted:'#655E63',paper:'#FAF7F2',line:'#E8DFDF',white:'#FFFFFF',seller:'#008655'};
 export const categories = [

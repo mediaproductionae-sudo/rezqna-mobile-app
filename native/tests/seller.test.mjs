@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {initialSellerCatalog,initialSellerOrders,makeDraft,validDraft,saveSellerProduct,setStock,nextStatus,orderAmounts,earnings} from '../src/seller.ts';
+test('draft rejects invalid prices, quantities and categories',()=>{const d=makeDraft(initialSellerCatalog()[0]);assert.ok(validDraft(d));for(const patch of [{price:'0'},{price:'NaN'},{price:'1.001'},{stock:'-1'},{stock:'1.5'},{cat:'bad'},{en:' '}])assert.equal(validDraft({...d,...patch}),false)});
+test('create and edit only seller catalog',()=>{const items=initialSellerCatalog(),d=makeDraft(items[0]),added=saveSellerProduct(items,undefined,{...d,ar:'منتج جديد',en:'New product'});assert.equal(added.length,items.length+1);assert.equal(added.at(-1).store,0);assert.equal(saveSellerProduct(items,999,d),items);const edited=saveSellerProduct(items,items[0].id,{...d,price:'90'});assert.equal(edited[0].price,90);assert.equal(items[0].price,85)});
+test('inventory never negative',()=>{const items=initialSellerCatalog();assert.equal(setStock(items,items[0].id,-999)[0].stock,0);assert.equal(items[0].stock,12)});
+test('delivery status is sequential and terminal',()=>{assert.equal(nextStatus('new'),'accepted');assert.equal(nextStatus('ready'),'delivered');assert.equal(nextStatus('delivered'),undefined)});
+test('commission calculated per product line; only completed orders are earnings',()=>{const orders=initialSellerOrders();assert.deepEqual(orderAmounts(orders[0]),{gross:170,fee:8.5,net:161.5});assert.deepEqual(earnings(orders),{gross:130,fee:6.5,net:123.5});assert.deepEqual(earnings(orders.map(o=>({...o,status:'delivered'}))),{gross:300,fee:15,net:285})});

@@ -1,5 +1,5 @@
 {
   "extends": "expo/tsconfig.base",
-  "compilerOptions": {"strict": true, "noUncheckedIndexedAccess": false},
+  "compilerOptions": {"strict": true, "allowImportingTsExtensions": true, "noEmit": true, "noUncheckedIndexedAccess": false},
   "include": ["App.tsx", "index.ts", "native/**/*.ts", "native/**/*.tsx"]
 }
