@@ -1,21 +1,9 @@
-// Only public client credentials can be used. Never pass an admin/service key here.
-const base64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-function decodeJwtPayload(value:string):unknown {
- try {
-  const segments=value.split('.');if(segments.length!==3)return null;
-  const b64=segments[1].replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');
-  let out='',buffer=0,bits=0;
-  for(const ch of b64){const n=base64.indexOf(ch);if(n<0)return null;buffer=(buffer<<6)|n;bits+=6;if(bits>=8){bits-=8;out+=String.fromCharCode((buffer>>bits)&255)}}
-  return JSON.parse(out);
- } catch{return null}
-}
-export type CatalogConfig={url:string;key:string};
-export function validateCatalogConfig(url?:string,key?:string):CatalogConfig|null {
- const cleanUrl=url?.trim().replace(/\/$/,'')??'',cleanKey=key?.trim()??'';
- if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cleanUrl))return null;
- const payload=decodeJwtPayload(cleanKey) as {role?:string;ref?:string}|null;
- if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(cleanKey)&&!(payload?.role==='anon'&&(!payload.ref||cleanUrl===`https://${payload.ref}.supabase.co`)))return null;
- return {url:cleanUrl,key:cleanKey};
+// Public read-only API. No Supabase keys, cookies or editor authentication.
+export type CatalogConfig={url:string};
+export function validateCatalogConfig(value?:string):CatalogConfig|null{
+ const url=value?.trim().replace(/\/$/,'')??'';
+ if(!/^https:\/\/(?:www\.rezqna\.ae|rezqna\.ae|rezqna\.lovable\.app|id-preview--[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.lovable\.app)\/api\/public\/v1$/i.test(url))return null;
+ return {url};
 }
 export const catalogRequested=process.env.EXPO_PUBLIC_REZQNA_MODE==='catalog';
-export const configuredCatalog=()=>validateCatalogConfig(process.env.EXPO_PUBLIC_SUPABASE_URL,process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+export const configuredCatalog=()=>validateCatalogConfig(process.env.EXPO_PUBLIC_REZQNA_API_URL);
